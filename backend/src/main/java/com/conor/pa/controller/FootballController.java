@@ -6,14 +6,22 @@ import com.conor.pa.service.FootballService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/api/football")
 public class FootballController {
-    
+
     private final FootballService footballService;
 
     public FootballController(FootballService footballService) {
         this.footballService = footballService;
+    }
+
+    @GetMapping("/matches")
+    public List<Match> getMatchs(){
+        return footballService.getMatchs();
     }
 }
