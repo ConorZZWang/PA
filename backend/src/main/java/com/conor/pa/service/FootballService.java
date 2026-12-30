@@ -1,0 +1,29 @@
+package com.conor.pa.service;
+
+import com.conor.pa.model.Match;
+import org.springframework.stereotype.Service;
+
+import java.time.Instant;
+import java.util.List;
+
+@Service 
+public class FootballService {
+    public List<Match> getMatchs(){
+        return List.of(
+            new Match(
+                1L,
+                "Manchester City",
+                "Liverpool",
+                Instant.parse("2007-01-10T15:00:00Z"),
+                "Premier League"
+            ),
+            new Match(
+                2L,
+                "Real Madrid",
+                "Barcelona",
+                Instant.parse("2007-01-10T20:00:00Z"),
+                "La Liga"
+            )
+        );
+    }
+}
