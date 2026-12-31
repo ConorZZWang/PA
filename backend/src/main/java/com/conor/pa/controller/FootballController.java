@@ -6,7 +6,7 @@ import com.conor.pa.service.FootballService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+import java.util.Map;
 
 
 @RestController
@@ -41,4 +41,15 @@ public class FootballController {
 
         return footballService.getUpcomingMatchesForTeams(teamIds);
     }
+
+    @PostMapping("/sync")
+    public Map<String, Integer> syncMatches(
+            @RequestParam(defaultValue = "65,86")
+            List<Long> teamIds) {
+
+        int count = footballService.syncMatches(teamIds);
+
+        return Map.of("synced", count);
+    }
+
 }
