@@ -11,6 +11,10 @@ import type {
 
 function App() {
 
+    const [selectedDate, setSelectedDate] = useState(
+        getLondonDate(new Date())
+    )
+
     const [matches, setMatches] = useState<Match[]>([])
 
     const [f1Sessions, setF1Sessions] =

@@ -7,12 +7,16 @@ interface CalendarProps {
     events: CalendarEvent[]
     currentMonth: Date
     onMonthChange: (month: Date) => void
+    selectedDate: string
+    onSelectDate: (date: string) => void
 }
 
 function Calendar({
     events,
     currentMonth,
-    onMonthChange
+    onMonthChange,
+    selectedDate,
+    onSelectDate
 }: CalendarProps) {
 
     const year = currentMonth.getUTCFullYear()
@@ -79,8 +83,18 @@ function Calendar({
                     )
 
                     return (
-                        <div className="calendar-day" key={day}>
-                            <span>{day}</span>
+                        <div
+                            className={`calendar-day ${
+                                selectedDate === dateKey ? 'selected' : ''
+                            }`}
+                            key={day}
+                        >
+                            <button
+                                className="day-number"
+                                onClick={() => onSelectDate(dateKey)}
+                            >
+                                {day}
+                            </button>
 
                             {dailyEvents.map(event => (
                                 <div
