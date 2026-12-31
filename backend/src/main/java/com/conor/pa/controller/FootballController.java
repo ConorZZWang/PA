@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 
+
 @RestController
 @RequestMapping("/api/football")
 public class FootballController {
@@ -31,5 +32,13 @@ public class FootballController {
     )
     public List<Match> getRealMatches(@PathVariable long teamId){
         return footballService.getRealMatches(teamId);
+    }
+
+    @GetMapping("/upcoming")
+    public List<Match> getUpcomingMatches(
+            @RequestParam(defaultValue = "65,86")
+            List<Long> teamIds) {
+
+        return footballService.getUpcomingMatchesForTeams(teamIds);
     }
 }
