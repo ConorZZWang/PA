@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Calendar from './components/Calendar'
 import Sidebar from './components/Sidebar'
 import Agenda from './components/Agenda'
 import { getLondonDate } from './utils/date'
+
 
 import type {
     Match,
@@ -70,28 +71,32 @@ function App() {
 
     }, [year])
 
-    const footballEvents: CalendarEvent[] =
-        matches.map(match => ({
-            id: `football-${match.id}`,
-            title: `${match.homeTeam} vs ${match.awayTeam}`,
-            category: 'FOOTBALL',
-            startTime: match.kickOff,
-            timeTbc: match.status === 'SCHEDULED'
-        }))
+    const events = useMemo(() => {
 
-    const f1Events: CalendarEvent[] =
-        f1Sessions.map(session => ({
-            id: `f1-${session.id}`,
-            title: `${session.country} — ${session.sessionName}`,
-            category: 'F1',
-            startTime: session.startTime
-        }))
+        const footballEvents: CalendarEvent[] =
+            matches.map(match => ({
+                id: `football-${match.id}`,
+                title: `${match.homeTeam} vs ${match.awayTeam}`,
+                category: 'FOOTBALL',
+                startTime: match.kickOff,
+                timeTbc: match.status === 'SCHEDULED'
+            }))
 
-    const events = [...footballEvents, ...f1Events]
-        .filter(event => categories.includes(event.category))
-        .sort((a, b) =>
-            Date.parse(a.startTime) - Date.parse(b.startTime)
-        )
+        const f1Events: CalendarEvent[] =
+            f1Sessions.map(session => ({
+                id: `f1-${session.id}`,
+                title: `${session.country} — ${session.sessionName}`,
+                category: 'F1',
+                startTime: session.startTime
+            }))
+
+        return [...footballEvents, ...f1Events]
+            .filter(event => categories.includes(event.category))
+            .sort((a, b) =>
+                Date.parse(a.startTime) - Date.parse(b.startTime)
+            )
+
+    }, [matches, f1Sessions, categories])
 
     function toggleCategory(category: Category) {
 
