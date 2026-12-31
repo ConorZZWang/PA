@@ -87,4 +87,22 @@ public class FootballService {
             .toList();
     }
 
+    public List<Match> getUpcomingMatchesForTeams(List<Long> teamIds){
+
+        Map<Long, Match> uniqueMatches = new HashMap<>();
+
+        for(Long teamId : teamIds){
+
+            List<Match> matches = getUpcomingMatches(teamId);
+
+            for(Match match : matches){
+                uniqueMatches.put(match.id(),match);
+            }
+        }
+        return uniqueMatches.values()
+            .stream()
+            .sorted(Comparator.comparing(Match::kickOff))
+            .toList();
+    }
+
 }
