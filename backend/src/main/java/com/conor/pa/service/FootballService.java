@@ -11,15 +11,19 @@ import java.util.HashMap;
 
 import com.conor.pa.client.FootballApiClient;
 import com.conor.pa.dto.FootballDataResponse;
+import com.conor.pa.entity.MatchEntity;
+import com.conor.pa.repository.MatchRepository;
 
 @Service 
 public class FootballService {
 
     private final FootballApiClient footballApiClient;
+    private final MatchRepository matchRepository;
 
-    public FootballService(FootballApiClient footballApiClient) {
+    public FootballService(FootballApiClient footballApiClient, MatchRepository matchRepository) {
     
         this.footballApiClient = footballApiClient;
+        this.matchRepository = matchRepository;
     
     }
 
@@ -103,6 +107,21 @@ public class FootballService {
             .stream()
             .sorted(Comparator.comparing(Match::kickOff))
             .toList();
+    }
+
+    public int syncMatches(List<Long> teamIds) {
+        
+        List<Match> matches = getUpcomingMatchesForTeams(teamIds);
+        List<MatchEntity> entities = matches.stream().map(MatchEntity::new).toList();
+        
+        matchRepository.saveAll(entities);
+        return entities.size();
+    }
+
+    public List<Match> getStoredMatches() {
+
+        return matchRepository.findByKickOffAfterOrderByKickOffAsc(Instant.now()).stream().map(MatchEntity::toMatch).toList();
+
     }
 
 }
