@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import Calendar from './components/Calendar'
+import Sidebar from './components/Sidebar'
+import Agenda from './components/Agenda'
 import { getLondonDate } from './utils/date'
 
 import type {
@@ -101,37 +103,38 @@ function App() {
     }
 
     return (
-        <main>
-            <h1>Personal Assistant</h1>
+        <div className="app-shell">
 
-            <div className="filters">
-
-                <label>
-                    <input
-                        type="checkbox"
-                        checked={categories.includes('FOOTBALL')}
-                        onChange={() => toggleCategory('FOOTBALL')}
-                    />
-                    Football
-                </label>
-
-                <label>
-                    <input
-                        type="checkbox"
-                        checked={categories.includes('F1')}
-                        onChange={() => toggleCategory('F1')}
-                    />
-                    Formula 1
-                </label>
-
-            </div>
-
-            <Calendar
-                events={events}
-                currentMonth={currentMonth}
-                onMonthChange={setCurrentMonth}
+            <Sidebar
+                categories={categories}
+                onToggleCategory={toggleCategory}
             />
-        </main>
+
+            <main className="workspace">
+
+                <h1>Calendar</h1>
+
+                <Calendar
+                    events={events}
+                    currentMonth={currentMonth}
+                    onMonthChange={month => {
+                        setCurrentMonth(month)
+                        setSelectedDate(
+                            month.toISOString().slice(0, 10)
+                        )
+                    }}
+                    selectedDate={selectedDate}
+                    onSelectDate={setSelectedDate}
+                />
+
+            </main>
+
+            <Agenda
+                events={events}
+                selectedDate={selectedDate}
+            />
+
+        </div>
     )
 }
 

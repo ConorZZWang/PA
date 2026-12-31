@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Match } from '../types'
 import type { CalendarEvent } from '../types'
 import { getLondonDate } from '../utils/date'
-
+import { useMemo } from 'react'
 interface CalendarProps {
     events: CalendarEvent[]
     currentMonth: Date
@@ -34,6 +34,27 @@ function Calendar({
             new Date(Date.UTC(year, month + amount, 1))
         )
     }
+
+    const eventsByDate = useMemo(() => {
+
+        const grouped = new Map<string, CalendarEvent[]>()
+
+        for (const event of events) {
+
+            const date = getLondonDate(
+                new Date(event.startTime)
+            )
+
+            if (!grouped.has(date)) {
+                grouped.set(date, [])
+            }
+
+            grouped.get(date)!.push(event)
+        }
+
+        return grouped
+
+    }, [events])
 
     return (
         <section className="calendar">
@@ -77,11 +98,7 @@ function Calendar({
                         Date.UTC(year, month, day)
                     ).toISOString().slice(0, 10)
 
-                    const dailyEvents = events.filter(event =>
-                        getLondonDate(new Date(event.startTime))
-                        === dateKey
-                    )
-
+                    const dailyEvents = eventsByDate.get(dateKey) ?? []
                     return (
                         <div
                             className={`calendar-day ${
