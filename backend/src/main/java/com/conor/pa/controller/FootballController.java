@@ -27,10 +27,9 @@ public class FootballController {
     }
 
     @GetMapping(
-        value = "/fixtures/{teamId}",
-        produces = "application/json"
+        "/fixtures/{teamId}"
     )
-    public String getRealMatches(@PathVariable long teamId){
+    public List<Match> getRealMatches(@PathVariable long teamId){
         return footballService.getRealMatches(teamId);
     }
 }

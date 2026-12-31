@@ -7,6 +7,7 @@ import java.time.Instant;
 import java.util.List;
 
 import com.conor.pa.client.FootballApiClient;
+import com.conor.pa.dto.FootballDataResponse;
 
 @Service 
 public class FootballService {
@@ -40,8 +41,21 @@ public class FootballService {
         return getMatchs().stream().filter(match -> match.homeTeam().equalsIgnoreCase(team) || match.awayTeam().equalsIgnoreCase(team)).toList();
     }
 
-    public String getRealMatches(long teamId) {
-        return footballApiClient.getMatches(teamId);
-    }
+    public List<Match> getRealMatches(long teamId) {
+        
+        FootballDataResponse response = footballApiClient.getMatches(teamId);
+        if (response == null || response.matches() == null){
+            throw new IllegalStateException("Invalid API response");
+        }
 
+        return response.matches()
+            .stream()
+            .map(match -> new Match(
+                match.id(),
+                match.homeTeam().name(),
+                match.awayTeam().name(),
+                match.utcDate(),
+                match.competition().name()
+            )).toList();
+    }
 }
