@@ -26,4 +26,8 @@ public class FootballService {
             )
         );
     }
+
+    public List<Match> getMathcesByTeam(String team){
+        return getMatchs().stream().filter(match -> match.homeTeam().equalsIgnoreCase(team) || match.awayTeam().equalsIgnoreCase(team)).toList();
+    }
 }

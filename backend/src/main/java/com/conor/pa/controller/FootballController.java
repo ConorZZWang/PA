@@ -21,7 +21,10 @@ public class FootballController {
     }
 
     @GetMapping("/matches")
-    public List<Match> getMatchs(){
-        return footballService.getMatchs();
+    public List<Match> getMatchs(@RequestParam(required = false) String team){
+        if (team == null || team.isBlank()){
+            return footballService.getMatchs();
+        }
+        return footballService.getMathcesByTeam(team.trim());
     }
 }
