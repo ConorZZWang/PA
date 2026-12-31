@@ -14,7 +14,8 @@ public record FootballDataResponse(
         Instant utcDate,
         Team homeTeam,
         Team awayTeam,
-        Competition competition
+        Competition competition,
+        String status
     ) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)

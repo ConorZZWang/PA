@@ -5,6 +5,9 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Comparator;
+import java.util.Map;
+import java.util.HashMap;
 
 import com.conor.pa.client.FootballApiClient;
 import com.conor.pa.dto.FootballDataResponse;
@@ -15,35 +18,43 @@ public class FootballService {
     private final FootballApiClient footballApiClient;
 
     public FootballService(FootballApiClient footballApiClient) {
+    
         this.footballApiClient = footballApiClient;
+    
     }
 
     public List<Match> getMatchs(){
+    
         return List.of(
             new Match(
                 1L,
                 "Manchester City",
                 "Liverpool",
                 Instant.parse("2007-01-10T15:00:00Z"),
-                "Premier League"
+                "Premier League",
+                "FINISHED"
             ),
             new Match(
                 2L,
                 "Real Madrid",
                 "Barcelona",
                 Instant.parse("2007-01-10T20:00:00Z"),
-                "La Liga"
+                "La Liga",
+                "FINISHED"
             )
         );
     }
 
     public List<Match> getMathcesByTeam(String team){
+        
         return getMatchs().stream().filter(match -> match.homeTeam().equalsIgnoreCase(team) || match.awayTeam().equalsIgnoreCase(team)).toList();
+    
     }
 
     public List<Match> getRealMatches(long teamId) {
         
         FootballDataResponse response = footballApiClient.getMatches(teamId);
+
         if (response == null || response.matches() == null){
             throw new IllegalStateException("Invalid API response");
         }
@@ -55,7 +66,25 @@ public class FootballService {
                 match.homeTeam().name(),
                 match.awayTeam().name(),
                 match.utcDate(),
-                match.competition().name()
+                match.competition().name(),
+                match.status()
             )).toList();
     }
+
+    public List<Match> getUpcomingMatches(long teamId){
+        
+        Instant now = Instant.now();
+
+        return getRealMatches(teamId)
+            .stream()
+            .filter(match -> match.kickOff() != null)
+            .filter(match -> match.kickOff().isAfter(now))
+            .filter(match -> 
+                "SCHEDULED".equals(match.status())
+                || "TIMED".equals(match.status())
+            )
+            .sorted(Comparator.comparing(Match::kickOff))
+            .toList();
+    }
+
 }

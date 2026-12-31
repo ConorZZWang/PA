@@ -5,5 +5,6 @@ public record Match(
     String homeTeam,
     String awayTeam,
     Instant kickOff,
-    String competition
-){ }
+    String competition,
+    String status
+) {}
