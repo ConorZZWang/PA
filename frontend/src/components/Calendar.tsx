@@ -1,19 +1,19 @@
 import { useState } from 'react'
 import type { Match } from '../types'
+import type { CalendarEvent } from '../types'
 import { getLondonDate } from '../utils/date'
 
 interface CalendarProps {
-    matches: Match[]
+    events: CalendarEvent[]
+    currentMonth: Date
+    onMonthChange: (month: Date) => void
 }
 
-function Calendar({ matches }: CalendarProps) {
-
-    const [currentMonth, setCurrentMonth] = useState(
-        () => new Date(
-            getLondonDate(new Date()).slice(0, 7)
-            + '-01T00:00:00Z'
-        )
-    )
+function Calendar({
+    events,
+    currentMonth,
+    onMonthChange
+}: CalendarProps) {
 
     const year = currentMonth.getUTCFullYear()
     const month = currentMonth.getUTCMonth()
@@ -26,7 +26,7 @@ function Calendar({ matches }: CalendarProps) {
     const offset = (firstDay.getUTCDay() + 6) % 7
 
     function changeMonth(amount: number) {
-        setCurrentMonth(
+        onMonthChange(
             new Date(Date.UTC(year, month + amount, 1))
         )
     }
@@ -73,8 +73,8 @@ function Calendar({ matches }: CalendarProps) {
                         Date.UTC(year, month, day)
                     ).toISOString().slice(0, 10)
 
-                    const dailyMatches = matches.filter(match =>
-                        getLondonDate(new Date(match.kickOff))
+                    const dailyEvents = events.filter(event =>
+                        getLondonDate(new Date(event.startTime))
                         === dateKey
                     )
 
@@ -82,16 +82,17 @@ function Calendar({ matches }: CalendarProps) {
                         <div className="calendar-day" key={day}>
                             <span>{day}</span>
 
-                            {dailyMatches.map(match => (
-                                <div className="match" key={match.id}>
-                                    <strong>
-                                        {match.homeTeam} vs {match.awayTeam}
-                                    </strong>
+                            {dailyEvents.map(event => (
+                                <div
+                                    className={`calendar-event ${event.category.toLowerCase()}`}
+                                    key={event.id}
+                                >
+                                    <strong>{event.title}</strong>
 
                                     <small>
-                                        {match.status === 'SCHEDULED'
+                                        {event.timeTbc
                                             ? 'Time TBC'
-                                            : new Date(match.kickOff)
+                                            : new Date(event.startTime)
                                                 .toLocaleTimeString('en-GB', {
                                                     hour: '2-digit',
                                                     minute: '2-digit',

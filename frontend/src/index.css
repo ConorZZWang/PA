@@ -70,3 +70,39 @@ button:hover {
     margin-top: 4px;
     color: #bbf7d0;
 }
+
+.filters {
+    display: flex;
+    gap: 24px;
+    margin: 20px 0;
+}
+
+.filters label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.calendar-event {
+    padding: 6px;
+    margin-top: 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.calendar-event small {
+    display: block;
+    margin-top: 4px;
+}
+
+.football {
+    background: #234c38;
+    border-left: 3px solid #4ade80;
+}
+
+.f1 {
+    background: #542a2a;
+    border-left: 3px solid #f87171;
+}
