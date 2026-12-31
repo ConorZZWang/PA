@@ -6,8 +6,6 @@ import com.conor.pa.service.FootballService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 @RestController
@@ -26,5 +24,13 @@ public class FootballController {
             return footballService.getMatchs();
         }
         return footballService.getMathcesByTeam(team.trim());
+    }
+
+    @GetMapping(
+        value = "/fixtures/{teamId}",
+        produces = "application/json"
+    )
+    public String getRealMatches(@PathVariable long teamId){
+        return footballService.getRealMatches(teamId);
     }
 }
