@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 
+
 @RestController
 @RequestMapping("/api/football")
 public class FootballController {
@@ -52,4 +53,8 @@ public class FootballController {
         return Map.of("synced", count);
     }
 
+    @GetMapping("/stored")
+    public List<Match> getStoredMatches() {
+        return footballService.getStoredMatches();
+    }
 }
