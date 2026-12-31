@@ -110,12 +110,15 @@ public class FootballService {
             .toList();
     }
 
+    @Transactional
     public int syncMatches(List<Long> teamIds) {
         
         List<Match> matches = getUpcomingMatchesForTeams(teamIds);
         List<MatchEntity> entities = matches.stream().map(MatchEntity::new).toList();
-        
+
+        matchRepository.deleteAllInBatch();
         matchRepository.saveAll(entities);
+
         return entities.size();
     }
 
