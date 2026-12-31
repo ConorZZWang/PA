@@ -1,6 +1,7 @@
 package com.conor.pa.controller;
 
 import com.conor.pa.model.Match;
+import com.conor.pa.scheduler.FootballSyncJob;
 import com.conor.pa.service.FootballService;
 
 import org.springframework.web.bind.annotation.*;
@@ -15,9 +16,11 @@ import java.util.Map;
 public class FootballController {
 
     private final FootballService footballService;
+    private final FootballSyncJob footballSyncJob;
 
-    public FootballController(FootballService footballService) {
+    public FootballController(FootballService footballService, FootballSyncJob footballSyncJob) {
         this.footballService = footballService;
+        this.footballSyncJob = footballSyncJob;
     }
 
     @GetMapping("/matches")
@@ -44,11 +47,9 @@ public class FootballController {
     }
 
     @PostMapping("/sync")
-    public Map<String, Integer> syncMatches(
-            @RequestParam(defaultValue = "65,86")
-            List<Long> teamIds) {
+    public Map<String, Integer> syncMatches() {
 
-        int count = footballService.syncMatches(teamIds);
+        int count = footballSyncJob.syncNow();
 
         return Map.of("synced", count);
     }
